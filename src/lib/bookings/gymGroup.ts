@@ -1,7 +1,16 @@
-import { data } from "src/lib/testResponses/gym-groupResponse";
-import { Booking } from "src/lib/types";
+import { Booking, GymGroupResponse } from "@/lib/types";
 
-export const gymGroup = (): Booking[][] => {
+const GYM_GROUP_URL = "https://www.thegymgroup.com/_next/data/829ace92b796f30ebe223c6b96bee1ee92382942/gym-classes/classes-timetable/sheffield-heeley-classes.json";
+
+export const gymGroup = async (): Promise<Booking[][]> => {
+  const response = await fetch(GYM_GROUP_URL, { cache: "no-store" });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch gym group classes: ${response.status}`);
+  }
+
+  const data: GymGroupResponse = await response.json();
+
   const classes = data.pageProps.classes
     .filter(({ name, classType }) => name.toLowerCase() !== "kickstart session" && classType.toLowerCase() !== "induction")
     .map(({ startTime, durationMinutes }) => {
