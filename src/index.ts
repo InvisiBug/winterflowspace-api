@@ -1,7 +1,10 @@
 import express, { json } from "express";
 import cors from "cors";
 import { getStudioBookings } from "./lib/utils";
-import { GetBookingsAPI, GetGymsAPI, GetGymsResponse, GetOccupantsAPI, LoginAPI } from "srclib/types";
+import { GetBookingsAPI, GetGymsAPI, GetGymsResponse, GetOccupantsAPI, LoginAPI } from "src/lib/types";
+import { gymGroup } from "srclib/gymGroup";
+
+import { gymListParser } from "srclib/gymListParser";
 
 const app = express();
 
@@ -9,6 +12,15 @@ const PORT = 3000;
 
 app.use(json());
 app.use(cors());
+
+app.post("/get-gym-group", (_, res) => {
+  const bookings = gymGroup();
+
+  res.json({
+    status: "success",
+    bookings,
+  });
+});
 
 app.post("/get-bookings", async (req, res) => {
   // console.log("🚀 ~ bookings:");
@@ -35,20 +47,9 @@ app.post("/get-bookings", async (req, res) => {
 
 app.get("/get-gyms", async (_, res) => {
   try {
-    const rawAvailableGymsResponse = await fetch("https://www.puregym.com/gymsandcities/page-data/sq/d/273207268.json", { cache: "no-store" });
-    const jsonResponse: GetGymsAPI = await rawAvailableGymsResponse.json();
-
-    const response: GetGymsResponse = [];
-
-    //* Format the available gyms data
-    jsonResponse.data.allGym.nodes?.forEach((gym) => {
-      response.push({ name: gym.name, id: gym.gymId });
-      response.sort((a, b) => a.name.localeCompare(b.name));
-    });
-
     res.json({
       status: "success",
-      gyms: response,
+      gyms: gymListParser(),
     });
   } catch (error) {
     console.log(error);
