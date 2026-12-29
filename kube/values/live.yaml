@@ -2,7 +2,7 @@ name: winterflowspace-api
 
 namespace: winterflowspace
 env:
-  APP_VERSION: b8244bf5b2bba8bb057f4076659391a372c025bf
+  APP_VERSION: 684d77a2aec1bf3c090966e15c86daa04dabada0
 
 deployment:
   - name: winterflowspace-api
