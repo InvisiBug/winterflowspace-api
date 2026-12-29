@@ -1,49 +1,18 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
-    // File Layout
-    // "rootDir": "./src",
-    // "outDir": "./dist",
-
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
-    // "module": "nodenext",
-    // "target": "esnext",
-    // "types": [],
-    "outDir": "dist/",
-    // "module": "ESNext",
-    "moduleResolution": "Node",
-    "esModuleInterop": true,
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "rootDir": "src",
+    "outDir": "dist",
+    "strict": true,
     "allowImportingTsExtensions": false,
     "resolveJsonModule": true,
     "declaration": true,
     "noEmit": false,
-    "baseUrl": ".",
-
-
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
-
-
-    // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-
-    // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
-    // "noPropertyAccessFromIndexSignature": true,
-
-    // Recommended Options
-    "strict": true,
-
     "verbatimModuleSyntax": false,
-    "allowSyntheticDefaultImports": true,
     "noUncheckedSideEffectImports": true,
     "skipLibCheck": true,
     "paths": {
@@ -57,8 +26,8 @@
     ],
   },
   "ts-node": {
-  // Do not forget to `yarn add tsconfig-paths`
-  "require": ["tsconfig-paths/register"]
+  "require": ["tsconfig-paths/register"] // Do not forget to `yarn add tsconfig-paths`
   },
-  "include": ["src",]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }

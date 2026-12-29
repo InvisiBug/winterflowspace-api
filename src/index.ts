@@ -1,10 +1,8 @@
 import express, { json } from "express";
 import cors from "cors";
-import { getStudioBookings } from "./lib/utils";
-import { GetBookingsAPI, GetGymsAPI, GetGymsResponse, GetOccupantsAPI, LoginAPI } from "src/lib/types";
-import { gymGroup } from "srclib/gymGroup";
-
-import { gymListParser } from "srclib/gymListParser";
+import { GetBookingsAPI, GetOccupantsAPI, LoginAPI } from "@/lib/types";
+import { gymGroup, getStudioBookings } from "@/lib/bookings";
+import { gymListParser } from "@/lib/gymListParser";
 
 const app = express();
 
@@ -13,38 +11,47 @@ const PORT = 3000;
 app.use(json());
 app.use(cors());
 
-app.post("/get-gym-group", (_, res) => {
-  const bookings = gymGroup();
+app.post("/get-gym-group", async (_, res) => {
+  try {
+    const bookings = await gymGroup();
 
-  res.json({
-    status: "success",
-    bookings,
-  });
+    res.json({
+      status: "success",
+      bookings,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      status: "error",
+      message: "Error fetching gym group classes",
+    });
+  }
 });
 
 app.post("/get-bookings", async (req, res) => {
   // console.log("🚀 ~ bookings:");
   // console.log("🚀 ~ req.body.gymId:", req.body.gymId);
 
-  // try {
-  const response = await fetch(`https://businessgateway.puregym.com/api/bookings/v1/timetable/${req.body.gymId}/scheduled-class`, { cache: "no-store" });
-  const jsonResponse: GetBookingsAPI = await response.json();
+  try {
+    const response = await fetch(`https://businessgateway.puregym.com/api/bookings/v1/timetable/${req.body.gymId}/scheduled-class`, { cache: "no-store" });
+    const jsonResponse: GetBookingsAPI = await response.json();
 
-  const bookings = await getStudioBookings(jsonResponse);
+    const bookings = await getStudioBookings(jsonResponse);
 
-  res.json({
-    status: "success",
-    bookings,
-  });
-  // } catch (error) {
-  //   res.status(500).json({
-  //     status: "error",
-  //     message: "Error fetching schedule",
-  //     error: error instanceof Error ? error.message : "Unknown error",
-  //   });
-  // }
+    res.json({
+      status: "success",
+      bookings,
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: "Error fetching schedule",
+      error: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
 });
 
+console.log(gymListParser());
 app.get("/get-gyms", async (_, res) => {
   try {
     res.json({

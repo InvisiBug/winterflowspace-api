@@ -1,5 +1,5 @@
-import { GetGymsResponse } from "src/lib/types";
-import { gyms } from "src/lib/testResponses/gyms";
+import { GetGymsResponse } from "@/lib/types";
+import { gyms } from "@/lib/testResponses/gyms";
 
 export const gymListParser = (): GetGymsResponse =>
   gyms

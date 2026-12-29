@@ -1,4 +1,4 @@
-import { GetBookingsAPI, Booking } from "./types";
+import { GetBookingsAPI, Booking } from "../types";
 
 const log = true;
 

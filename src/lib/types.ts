@@ -1,3 +1,13 @@
+export interface GymGroupResponse {
+  pageProps: {
+    classes: Array<{
+      name: string;
+      classType: string;
+      startTime: string;
+      durationMinutes: number;
+    }>;
+  };
+}
 export interface LoginAPI {
   access_token: string;
   expires_in: number;
